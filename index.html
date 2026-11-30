@@ -6,7 +6,96 @@
 @media(max-width:480px){.fieldgrid,.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}.field input,.field select{font-size:13px;padding:8px}.casegrid{grid-template-columns:1fr}.topbar .toolbar{gap:5px}.toolbar button{font-size:11px;padding:6px 9px}.pagehead p{font-size:12px}.panel{padding:17px 14px}.decision p{font-size:12px}}
 @media print{body{background:white;font-size:11px}.rail,.topbar,main,.toast{display:none!important}.printreport{display:block;color:#111;padding:15mm}.printreport h1{font-size:24px}.printreport h2{font-size:16px;margin:22px 0 10px}.printreport p,.printreport li{font-size:11px}.printreport table{font-size:9px}.printreport th,.printreport td{padding:6px}.printreport .notice{background:white;border-color:#333}.printreport a{color:#111} @page{size:A4;margin:10mm}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}.page{animation:appear .18s ease-out}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
-</style></head>
+</style><style>
+/* print-hierarchy:start */
+@media print {
+  :root {
+    --paper-ink: #17232e;
+    --paper-muted: #3a4755;
+    --paper-rule: #718190;
+    --paper-accent: #1c4861;
+    --paper-warning: #742c24;
+    --paper-fill: #eff4f7;
+  }
+  :where(main, article, section, .card, .panel, .printreport) :is(h2, h3):not(:where(.mm *, .mind *, .mindmap *, .map-node *, .quiz-card *, .q-card *)),
+  :is(.section-title, .sectiontitle, .report-section-title, .paper-section-title) {
+    color: var(--paper-ink);
+    line-height: 1.3;
+    break-after: avoid;
+    page-break-after: avoid;
+    border-bottom: 1pt solid var(--paper-rule);
+    padding-block-end: 0.24em;
+  }
+  :is(h1, h4, summary, caption) {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading, .paper-title) {
+    color: var(--paper-ink);
+    border-top: 3pt solid var(--paper-accent);
+    border-bottom: 0.75pt solid var(--paper-rule);
+    padding-block: 0.45em;
+    margin-block-end: 0.65em;
+    break-inside: avoid;
+  }
+  :is(.print-header, .print-head, .print-heading) h1 {
+    color: var(--paper-ink);
+    line-height: 1.21;
+    margin: 0 0 0.28em;
+  }
+  :is(.print-header, .print-head, .print-heading) p { margin: 0; color: var(--paper-muted); }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) {
+    border: 0.75pt solid var(--paper-rule);
+    border-block-start: 2pt solid var(--paper-accent);
+    background: var(--paper-fill);
+    color: var(--paper-ink);
+  }
+  :is(.metric, .metric-box, .kpi-card, .summary-item, .score-card, .print-box, .risk-card, .paper-key) :is(b, strong, .value, .score-num, .kpi-value) {
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.verdict, .result-head, .result-header, .result-top, .mi-verdict, .paper-decision) {
+    color: var(--paper-ink);
+    border-inline-start: 3pt solid var(--paper-accent);
+    padding-inline-start: 0.65em;
+    break-after: avoid;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert, .alert-box, .alert-danger, .alert-warning, .paper-warning) {
+    border-inline-start: 3pt solid var(--paper-warning);
+    padding-inline-start: 0.65em;
+  }
+  :is(.warn, .warning, .warnings, .danger, .urgent, .alarm, .alert-danger, .paper-warning) :is(h2,h3,h4,strong,b) {
+    color: var(--paper-warning);
+  }
+  :is(.paper-title,.paper-section-title,.paper-decision,.paper-key,.paper-warning,.paper-meta,.paper-line) { display: block; }
+  .paper-title { font-size: 17pt; font-weight: 750; }
+  .paper-section-title { font-weight: 750; margin-block: 0.38em 0.12em; }
+  :is(.paper-key,.paper-warning,.paper-decision) { padding-block: 0.18em; margin-block: 0.2em; }
+  .paper-decision { font-weight: 750; }
+  .paper-meta { color: var(--paper-muted); }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(thead, tfoot) { break-inside: avoid; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead { display: table-header-group; }
+  :is(main, article, section, .printreport, #printArea, #printReport) :is(th,td) { vertical-align: top; }
+  :is(main, article, section, .printreport, #printArea, #printReport) thead th {
+    color: var(--paper-ink);
+    border-block-end: 1pt solid var(--paper-rule);
+    font-weight: 750;
+  }
+  :is(main, article, section, .printreport) :is(p,li,pre) { orphans: 2; widows: 2; }
+
+  :is(.printreport) { overflow-wrap: anywhere; }
+  :is(.printreport) :is(h1,.paper-title) {
+    color: var(--paper-ink); font-size: 17pt; font-weight: 750; line-height: 1.19;
+    border-block-end: 1pt solid var(--paper-rule); padding-block-end: 0.34em;
+    break-after: avoid;
+  }
+  :is(pre:is(.printreport), .printreport pre) {
+    font-family: inherit; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
+  }
+}
+/* print-hierarchy:end */
+</style>
+</head>
 <body><aside class="rail"><div class="brand"><strong>FSGS</strong><span>臨床診療導航</span></div><nav id="nav" aria-label="主要導覽"></nav><div class="rail-foot">KDIGO 臨床決策支援<br>證據核對 2026.11.06<br>v1.3 · 成人治療草案</div></aside>
 <div class="shell"><header class="topbar"><div class="site-title">臨床決策工作區<small id="case-label">尚未建立評估</small></div><div class="toolbar"><button id="import-btn">匯入資料</button><button id="export-btn">備份 JSON</button><button id="print-btn">列印報告</button></div></header><main>
 <section class="page" id="page-assessment"><div class="pagehead"><div><div class="eyebrow">Clinical assessment</div><h1>病人評估</h1><p>從臨床表型到病理分型，建立可追溯的治療依據。</p></div><div class="toolbar"><button data-goto="cases">載入示範病例</button><button id="new-btn">新增空白評估</button></div></div><div id="metrics" class="metrics"></div><div id="input-errors" aria-live="polite"></div><div class="assess-grid"><div><form id="patient-form" novalidate></form></div><div class="side-stack"><div id="decision" class="decision" aria-live="polite"></div><div class="side-note"><strong>先分型，再選治療。</strong><p>FSGS 是病理表現。電顯、免疫沉積、治療前表型與病因評估需要一起判讀。</p><p>報告原文供人工核對；系統不會把未辨識或未填資料當作陰性。</p></div></div></div></section>
